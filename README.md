@@ -4,7 +4,8 @@
 
 <p align="center">
   <a href="https://zakinazzal.runs-on.dev"><img src="assets/chip-website.svg" alt="Visit website" height="30"></a>&nbsp;
-  <a href="https://x.com/zak1fys"><img src="assets/chip-x.svg" alt="X: @zak1fys" height="30"></a>
+  <a href="https://x.com/zak1fys"><img src="assets/chip-x.svg" alt="X: @zak1fys" height="30"></a>&nbsp;
+  <a href="https://www.linkedin.com/in/zakinazzal/"><img src="assets/chip-linkedin.svg" alt="LinkedIn" height="30"></a>
 </p>
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
