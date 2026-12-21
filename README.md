@@ -1,115 +1,60 @@
-<div align="center">
-
-<table width="100%">
-<tr>
-<td width="64%" valign="middle">
-<p><sub>RECRUITER SIGNAL BRIEF · zakinazal</sub></p>
-<h1>Zaki Ahmad Nazzal</h1>
-<h2>Frontend or full-stack engineer</h2>
-<p>I'm 20 years old, studying Computer Science, and doing projects to gain experience and opportunities.</p>
-<p><strong>● Building and sharing work in public</strong></p>
-
-<p><a href="https://github.com/zakinazal">GitHub</a> &nbsp;·&nbsp; <a href="https://zakinazzal.runs-on.dev">Website</a></p>
-</td>
-<td width="36%" valign="middle" align="center">
-<img src="https://avatars.githubusercontent.com/u/87182948?v=4" width="180" alt="Zaki Ahmad Nazzal GitHub avatar" />
-</td>
-</tr>
-</table>
-</div>
-
-<h2>What teams can evaluate quickly</h2>
-
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3>Role fit</h3><p>Frontend or full-stack engineer · Dart · TypeScript · C++</p></td>
-<td width="33%" valign="top"><h3>Public proof</h3><p>9 repositories · 0 stars</p></td>
-<td width="33%" valign="top"><h3>Momentum</h3><p>353 contributions · 65 active days</p></td>
-</tr>
-</table>
-
-<p><sub>I'm 20 years old, studying Computer Science, and doing projects to gain experience and opportunities.</sub></p>
-
-<h2>Proof at a glance</h2>
-
-<table width="100%">
-<tr>
-<td width="25%" align="center"><strong>9</strong><br /><sub>Repositories</sub></td>
-<td width="25%" align="center"><strong>0</strong><br /><sub>Stars</sub></td>
-<td width="25%" align="center"><strong>353</strong><br /><sub>Contributions</sub></td>
-<td width="25%" align="center"><strong>4</strong><br /><sub>Followers</sub></td>
-</tr>
-</table>
-
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stats?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-stats-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stats?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-stats-1&mode=dark" width="100%" alt="Zaki Ahmad Nazzal GitHub proof metrics" />
-</picture>
+  <img src="assets/banner.svg" alt="Pixel-art banner: Zaki Nazzal, CS student and Flutter developer. A samurai under a moon cuts the air with a crescent slash." width="100%">
 </p>
 
-<h2>Selected work</h2>
-
-<table width="100%">
-<tr>
-<td width="58%" valign="top">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/projects?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&repos=zakinazal%2FCocoStudy%2Czakinazal%2FWeatherSphere%2Czakinazal%2FSmartDesk%2Czakinazal%2FListyApp&v=recruiter-projects-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/projects?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&repos=zakinazal%2FCocoStudy%2Czakinazal%2FWeatherSphere%2Czakinazal%2FSmartDesk%2Czakinazal%2FListyApp&v=recruiter-projects-1&mode=dark" width="100%" alt="Zaki Ahmad Nazzal selected projects" />
-</picture>
-</td>
-<td width="42%" valign="top">
-<h3><a href="https://github.com/ZakiNazal/CocoStudy">CocoStudy</a></h3>
-<p>CocoStudy is a website that helps students summarize their lectures and videos, and ease their way of studying by creating quizzes and flashcards</p>
-<p><sub>TypeScript · ⭐ 0 · 🍴 0</sub></p>
-<p><a href="https://github.com/ZakiNazal/CocoStudy">Read the repository →</a></p>
-</td>
-</tr>
-</table>
-
-<table width="100%">
-<tr>
-<td width="33%" valign="top"><h3><a href="https://github.com/ZakiNazal/WeatherSphere">WeatherSphere</a></h3><p>WeatherSphere is a sleek, cross-platform weather app built with Flutter that delivers real-time weather updates, 7-day forecasts, and location-based i</p><p><sub>Dart · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/ZakiNazal/SmartDesk">SmartDesk</a></h3><p>One structured ticketing workflow across four roles, with simulated AI triage, smart routing, priority scoring, SLA tracking and recurring-fault analy</p><p><sub>Dart · ⭐ 0</sub></p></td>
-<td width="33%" valign="top"><h3><a href="https://github.com/ZakiNazal/ListyApp">ListyApp</a></h3><p>A collaborative Flutter &amp; Firebase app for creating, assigning, and tracking shared lists with friends in real-time.</p><p><sub>Dart · ⭐ 0</sub></p></td>
-</tr>
-</table>
-
-<h2>Technical toolkit</h2>
-
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/stack?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-stack-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/stack?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-stack-1&mode=dark" width="100%" alt="Zaki Ahmad Nazzal technology stack" />
-</picture>
+  <a href="https://zakinazzal.runs-on.dev"><img src="assets/chip-website.svg" alt="Visit website" height="30"></a>&nbsp;
+  <a href="https://x.com/zak1fys"><img src="assets/chip-x.svg" alt="X: @zak1fys" height="30"></a>
 </p>
 
-<table width="100%">
-<tr>
-<td width="20%" align="center"><strong>Dart</strong><br /><sub>65% of public code</sub></td>
-<td width="20%" align="center"><strong>TypeScript</strong><br /><sub>17% of public code</sub></td>
-<td width="20%" align="center"><strong>C++</strong><br /><sub>6% of public code</sub></td>
-<td width="20%" align="center"><strong>CMake</strong><br /><sub>4% of public code</sub></td>
-<td width="20%" align="center"><strong>HTML</strong><br /><sub>3% of public code</sub></td>
-</tr>
-</table>
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
-<h2>Consistency signal</h2>
+### `> shipped`
 
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/heatmap?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-heatmap-1&mode=light" />
-  <img src="https://www.gitskins.com/api/section/heatmap?username=zakinazal&theme=github-dark&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F87182948%3Fv%3D4&v=recruiter-heatmap-1&mode=dark" width="100%" alt="Zaki Ahmad Nazzal contribution activity" />
-</picture>
+  <img src="assets/stats.svg" alt="542 contributions in the last 12 months · 5 live apps and sites" width="560">
 </p>
 
-<hr />
+<p align="center">
+  <a href="https://cocostudy.space/" title="CocoStudy: turns a lecture into a summary, a quiz and flashcards"><img src="assets/app-cocostudy.svg" alt="CocoStudy" width="92"></a>
+  <a href="https://scorvyn.shop" title="SCORVYN: a storefront for limited heavyweight streetwear drops"><img src="assets/app-scorvyn.svg" alt="SCORVYN" width="92"></a>
+  <a href="https://zakinazzal.runs-on.dev/#work" title="KAASH: scan a receipt and every line becomes a tracked purchase"><img src="assets/app-kaash.svg" alt="KAASH" width="92"></a>
+  <a href="https://dietersdiet.fit" title="Dieters Diet: buy diet plans made by dietitians"><img src="assets/app-dietersdiet.svg" alt="Dieters Diet" width="92"></a>
+  <a href="https://brim3d.vercel.app/" title="Brim: a 3D design studio in the browser, export to OBJ, STL or 3MF"><img src="assets/app-brim.svg" alt="Brim" width="92"></a>
+</p>
 
-<table width="100%">
-<tr>
-<td width="62%" valign="middle"><h2>Let’s talk about the next build</h2><p>Open to thoughtful teams, ambitious products, and useful engineering work.</p></td>
-<td width="38%" valign="middle" align="right"><a href="https://github.com/zakinazal">GitHub</a><br /><a href="https://zakinazzal.runs-on.dev">Website</a></td>
-</tr>
-</table>
+<p align="center"><sub>open source</sub></p>
 
-<p align="center"><sub>Zaki Ahmad Nazzal · recruiter-ready profile generated with <a href="https://www.gitskins.com/readme-generator">GitSkins</a></sub></p>
+<p align="center">
+  <a href="https://github.com/ZakiNazal/WeatherSphere" title="WeatherSphere: conditions now, a 7-day forecast and a map"><img src="assets/proj-weathersphere.svg" alt="WeatherSphere" width="92"></a>
+  <a href="https://github.com/ZakiNazal/SmartDesk" title="SmartDesk: fault tickets with triage, routing and SLA tracking"><img src="assets/proj-smartdesk.svg" alt="SmartDesk" width="92"></a>
+  <a href="https://github.com/ZakiNazal/ListyApp" title="ListyApp: shared lists that stay in sync"><img src="assets/proj-listyapp.svg" alt="ListyApp" width="92"></a>
+  <a href="https://github.com/ZakiNazal/LifeSkills" title="LifeSkills: daily habits from short timed drills"><img src="assets/proj-lifeskills.svg" alt="LifeSkills" width="92"></a>
+</p>
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+### `> whoami`
+
+- 20, studying Computer Science, building in public to get real experience.
+- Mobile first: Flutter and Dart apps on Firebase Auth, Firestore and Storage.
+- Web too: Next.js and TypeScript for live shops and tools like SCORVYN, Dieters Diet and Brim.
+- Open to internships, collabs and useful engineering work.
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+### `> debugging`
+
+<p align="center">
+  <img src="assets/ops.svg" alt="Debug loop (example): a crash spike shows in monitoring and logs. Claude Code finds the null-check cause and patches it. The fix goes through build, test and ship, and the crash-free rate recovers." width="100%">
+</p>
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+### `> stack`
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,firebase,kotlin,swift" alt="Flutter, Dart, Firebase, Kotlin, Swift"><br>
+  <img src="https://skillicons.dev/icons?i=ts,js,html,css,cpp" alt="TypeScript, JavaScript, HTML, CSS, C++"><br>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,androidstudio,figma" alt="Git, GitHub, VS Code, Android Studio, Figma">
+</p>
