@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="https://cocostudy.space/" title="CocoStudy: turns a lecture into a summary, a quiz and flashcards"><img src="assets/app-cocostudy.svg" alt="CocoStudy" width="92"></a>
-  <a href="https://hadayakom3d-store.vercel.app/" title="Hadayakom 3D: pick a piece, add a name, and it gets 3D-printed for you"><img src="assets/app-hadayakom.svg" alt="Hadayakom 3D Store" width="92"></a>
+  <a href="https://hadayakom3d.nazzaly.com/" title="Hadayakom 3D: pick a piece, add a name, and it gets 3D-printed for you"><img src="assets/app-hadayakom.svg" alt="Hadayakom 3D Store" width="92"></a>
   <a href="https://scorvyn.shop" title="SCORVYN: a storefront for limited heavyweight streetwear drops"><img src="assets/app-scorvyn.svg" alt="SCORVYN" width="92"></a>
   <a href="https://zakinazzal.runs-on.dev/#work" title="KAASH: scan a receipt and every line becomes a tracked purchase"><img src="assets/app-kaash.svg" alt="KAASH" width="92"></a>
   <a href="https://dietersdiet.fit" title="Dieters Diet: buy diet plans made by dietitians"><img src="assets/app-dietersdiet.svg" alt="Dieters Diet" width="92"></a>
