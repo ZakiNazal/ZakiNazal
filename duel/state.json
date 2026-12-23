@@ -1,9 +1,19 @@
 {
   "boss": 0,
-  "hp": 100,
+  "hp": 89,
   "focused": false,
-  "turn": 0,
+  "turn": 1,
   "kills": 0,
-  "log": [],
-  "damage": {}
+  "log": [
+    {
+      "user": "ZakiNazal",
+      "move": "slash",
+      "dmg": 11,
+      "boss": "NULL POINTER",
+      "killed": false
+    }
+  ],
+  "damage": {
+    "ZakiNazal": 11
+  }
 }

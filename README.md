@@ -118,7 +118,7 @@ Six apps shipped, plenty of bugs left. Pick a move and help the samurai squash o
 
 <!-- duel:start -->
 <p align="center">
-  <img src="assets/duel.svg?v=0" alt="Pixel-art duel: a samurai fights a bug named NULL POINTER, which has 100 of 100 health left." width="100%">
+  <img src="assets/duel.svg?v=1" alt="Pixel-art duel: a samurai fights a bug named NULL POINTER, which has 89 of 100 health left." width="100%">
 </p>
 
 <p align="center">
@@ -138,6 +138,14 @@ Pick a move, then submit the issue it opens. Everyone fights the same bug.
 | Slash | 8 to 16 damage, always hits |
 | Heavy | 20 to 34 damage, misses 4 times in 10 |
 | Focus | the next hit does double damage |
+
+**Last moves**
+
+- [ZakiNazal](https://github.com/ZakiNazal) slash hit for 11
+
+**Most damage**
+
+1. [ZakiNazal](https://github.com/ZakiNazal): 11
 
 </details>
 <!-- duel:end -->
