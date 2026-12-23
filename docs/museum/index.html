@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nazzal Museum: photographs by Zaki Nazzal</title>
+<meta name="description" content="Walk through three halls of photographs by Zaki Nazzal: city light, a night car show and a streetwear lookbook.">
+<meta property="og:title" content="Nazzal Museum">
+<meta property="og:description" content="Walk through three halls of photographs by Zaki Nazzal.">
+<meta property="og:image" content="https://zakinazzal.runs-on.dev/ZakiNazal/museum/photos/city-01-s.webp">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f3ebdf'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%23b5352b'/%3E%3C/svg%3E">
+<link rel="preload" href="instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Serif";src:url(instrument-serif.woff2) format("woff2");font-display:swap}
+:root{--ink:#14110f;--paper:#f3ebdf;--soft:#c9beb0;--red:#ee6a5c;--line:rgba(243,235,223,.28);--serif:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{overflow:hidden}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,.serif{font-family:var(--serif);line-height:1.02;text-wrap:balance}
+button,a.btn{font:inherit;color:var(--paper);background:rgba(20,17,15,.78);border:1px solid var(--line);border-radius:2px;min-height:44px;padding:8px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+button:hover,a.btn:hover{border-color:var(--paper)}
+button.main{background:var(--paper);color:var(--ink);border-color:var(--paper);font-weight:600}
+button.main:hover{background:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#view.dragging{cursor:grabbing}#view.over{cursor:pointer}
+#welcome{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px);background:linear-gradient(to top,rgba(20,17,15,.94) 0,rgba(20,17,15,.72) 45%,rgba(20,17,15,0) 85%);pointer-events:none}
+#welcome>*{pointer-events:auto}
+#welcome h1{font-size:clamp(56px,11vw,150px);letter-spacing:-.02em}
+#welcome p{max-width:46ch;color:var(--soft);margin:12px 0 24px;font-size:clamp(16px,1.6vw,19px)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#top{position:fixed;top:max(14px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+#top>*{pointer-events:auto}
+#hall{font-family:var(--serif);font-size:26px;line-height:1.1;text-shadow:0 1px 12px #000;padding-top:7px}
+#bar{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:space-between;gap:16px;pointer-events:none}
+#bar>*{pointer-events:auto}
+#caption{min-width:0;background:rgba(20,17,15,.82);padding:10px 16px;max-width:440px;border-radius:2px}
+#caption h2{font-size:26px}#caption p{color:var(--soft);font-size:14px}
+#hint{pointer-events:none!important}
+#nav{display:flex;gap:8px;flex-shrink:0}
+dialog{border:0;padding:0;color:var(--paper);background:var(--ink);width:100vw;height:100dvh;max-width:none;max-height:none}
+dialog::backdrop{background:var(--ink)}
+#list>header{position:sticky;top:0;z-index:1;background:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
+#list>header h2{font-size:32px}
+#list section{padding:32px clamp(16px,4vw,48px)}
+#list h3{font-family:var(--serif);font-size:clamp(30px,4vw,46px);line-height:1.1}
+#list section>p{color:var(--soft);margin:4px 0 20px;max-width:60ch}
+#list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,44%),1fr));gap:20px 14px}
+#list li button{display:block;width:100%;height:auto;padding:0;border:0;background:none;text-align:left;white-space:normal}
+#list li img{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;display:block;background:#2a2521}
+#list li span{display:block;padding-top:8px;font-size:14px;line-height:1.35}
+#list li button:hover span{text-decoration:underline}
+#photo[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#photo figure{margin:0;min-height:0;display:grid;place-items:center;padding:16px;position:relative}
+#photo img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+#photo .msg{position:absolute;color:var(--soft)}
+#photo footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px clamp(16px,4vw,48px) max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#photo footer h2{font-size:28px}#photo footer p{color:var(--soft);font-size:14px;max-width:60ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:700px){#bar{flex-direction:column;align-items:stretch;gap:8px}#caption{max-width:none}#nav button{flex:1;padding:8px}#hall{font-size:21px}#photo footer .row{width:100%}#photo footer .row button{flex:1;padding:8px}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A 3D museum with photographs on the walls. Use All photos for a list you can read with a screen reader."></canvas>
+
+<div id="welcome">
+  <h1>Nazzal Museum</h1>
+  <p>Photographs by Zaki Nazzal, shot on a phone. Three halls: city light, a night car show and a streetwear lookbook.</p>
+  <div class="row">
+    <button class="main" id="enter">Enter the museum</button>
+    <button data-list>See all photos as a list</button>
+  </div>
+</div>
+
+<div id="top" hidden>
+  <p id="hall"></p>
+  <div class="row"><button data-list>All photos</button><a class="btn" href="https://github.com/ZakiNazal">GitHub</a></div>
+</div>
+<div id="bar" hidden>
+  <div id="caption"><p id="hint">Drag to look around. Click the floor to walk, or a photo to go up to it. Arrow keys work too.</p>
+    <div id="about" hidden><h2 id="title"></h2><p id="desc"></p></div></div>
+  <div id="nav"><button id="large" hidden>View large</button><button id="prev">Previous</button><button id="next" class="main">Next photo</button></div>
+</div>
+
+<dialog id="list" aria-labelledby="listTitle">
+  <header><h2 id="listTitle">All photos</h2><button data-close>Close</button></header>
+  <div id="halls"></div>
+</dialog>
+<dialog id="photo" aria-labelledby="bigTitle">
+  <figure><p class="msg" id="msg" role="status">Loading photo…</p><img id="big" alt=""></figure>
+  <footer><div><h2 id="bigTitle"></h2><p id="bigDesc"></p></div>
+    <div class="row"><button id="bigPrev">Previous</button><button id="bigNext">Next</button><button data-close class="main">Close</button></div></footer>
+</dialog>
+<p class="sr" id="say" aria-live="polite"></p>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#14110f">The museum needs JavaScript. The same photos are at <a style="color:inherit" href="https://zakinazzal.runs-on.dev/#photos">zakinazzal.runs-on.dev</a>.</p></noscript>
+
+<script type="module">
+const PHOTOS = [{"id": "city-01", "hall": "city", "title": "Pagoda, lanterns on", "alt": "A red-lit pagoda against a dark blue night sky, lanterns along the roof below", "r": 0.75}, {"id": "city-02", "hall": "city", "title": "Tower at dusk", "alt": "A telecom tower rising above trees into a peach dusk sky", "r": 0.7498}, {"id": "city-03", "hall": "city", "title": "Bell tower", "alt": "Black and white silhouette of a bell tower and dome under a heavy cloud layer", "r": 0.5625}, {"id": "city-04", "hall": "city", "title": "Blue dome", "alt": "A white and turquoise patterned dome against a clear teal sky", "r": 0.8}, {"id": "city-05", "hall": "city", "title": "Glass and sky", "alt": "A blue glass office tower against a clear blue sky", "r": 0.5625}, {"id": "city-06", "hall": "city", "title": "Round tower, night", "alt": "A curved residential tower lit from below at night", "r": 0.5625}, {"id": "city-07", "hall": "city", "title": "Last light", "alt": "A tall building catching the last warm light under a grey-blue sky", "r": 0.5625}, {"id": "city-08", "hall": "city", "title": "Rush hour, downhill", "alt": "A long street packed with traffic running down into a hillside city", "r": 0.5625}, {"id": "city-09", "hall": "city", "title": "Gold edges", "alt": "Storm clouds lit gold at the edges, with power lines crossing the frame", "r": 0.5625}, {"id": "city-10", "hall": "city", "title": "Flyover", "alt": "Cars queued on a flyover between apartment blocks under an orange haze", "r": 0.5625}, {"id": "city-11", "hall": "city", "title": "Balconies", "alt": "Stone balconies and a climbing vine framing a strip of blue sky", "r": 0.5625}, {"id": "city-12", "hall": "city", "title": "Rain on the mirror", "alt": "Raindrops on a car window at night, a wing mirror glowing behind them", "r": 0.5625}, {"id": "city-13", "hall": "city", "title": "Toy box", "alt": "A box of toys seen through a white railing", "r": 0.8}, {"id": "city-14", "hall": "city", "title": "Left behind", "alt": "A pink teddy bear on a blue plastic slide, seen through a white railing", "r": 0.75}, {"id": "city-15", "hall": "city", "title": "Rain over the hills", "alt": "Rain falling in dark shafts over a hillside of pale buildings", "r": 2.3571}, {"id": "city-16", "hall": "city", "title": "Player two", "alt": "A red game controller lying on green turf, seen through a white railing", "r": 0.75}, {"id": "cars-01", "hall": "cars", "title": "Pink stripe", "alt": "A white classic sports car with a wide pink stripe at blue hour", "r": 0.7496}, {"id": "cars-02", "hall": "cars", "title": "Green machine", "alt": "A dark green coupe parked head-on in a car park", "r": 0.7494}, {"id": "cars-03", "hall": "cars", "title": "Orange wheel", "alt": "A grey sports car with an orange wheel and orange mirrors", "r": 0.7496}, {"id": "cars-04", "hall": "cars", "title": "Red, centred", "alt": "A red supercar seen head-on under car park lights", "r": 0.7495}, {"id": "cars-05", "hall": "cars", "title": "Yellow glow", "alt": "A yellow sports car with pink underglow at night", "r": 0.7499}, {"id": "cars-06", "hall": "cars", "title": "Teal cabin", "alt": "A car interior in turquoise leather with a black steering wheel", "r": 0.7495}, {"id": "cars-07", "hall": "cars", "title": "Doors up", "alt": "A black hypercar with both doors raised", "r": 0.75}, {"id": "cars-08", "hall": "cars", "title": "Amber eyes", "alt": "A silver saloon with amber headlights and blue underglow at night", "r": 0.7499}, {"id": "cars-09", "hall": "cars", "title": "Blue and green", "alt": "A blue car beside a dark green coupe with bronze wheels", "r": 0.7496}, {"id": "cars-10", "hall": "cars", "title": "Chrome colours", "alt": "An engine bay reflecting pink, purple and orange light", "r": 0.7494}, {"id": "cars-11", "hall": "cars", "title": "Red and white", "alt": "A red supercar parked next to a white one", "r": 0.7495}, {"id": "cars-12", "hall": "cars", "title": "Deep blue", "alt": "A bright blue sports coupe parked head-on", "r": 0.7494}, {"id": "cars-13", "hall": "cars", "title": "Turquoise roadster", "alt": "A turquoise open-top car with white graphics", "r": 0.75}, {"id": "cars-14", "hall": "cars", "title": "Blue underglow", "alt": "A dark hatchback over bright blue underglow at night", "r": 0.7496}, {"id": "cars-15", "hall": "cars", "title": "Face to face", "alt": "Two black saloons facing each other on a wet car park floor", "r": 0.75}, {"id": "cars-16", "hall": "cars", "title": "Number 34", "alt": "A yellow race-liveried car in a car park, a red car behind it", "r": 0.7499}, {"id": "cars-17", "hall": "cars", "title": "Bonnets up", "alt": "Two dark cars with raised bonnets framing a third between them", "r": 0.7501}, {"id": "cars-18", "hall": "cars", "title": "Drift line", "alt": "A row of white and purple drift cars with a hazy skyline behind", "r": 0.7496}, {"id": "look-01", "hall": "look", "title": "The fan", "alt": "Three people in SCORVYN tees in front of a mural of an orange fan", "r": 0.7494}, {"id": "look-02", "hall": "look", "title": "Two in pink", "alt": "Two people in pink SCORVYN tees leaning on a painted wall", "r": 0.7499}, {"id": "look-03", "hall": "look", "title": "Mural", "alt": "A person in a pink SCORVYN tee leaning against a colourful mural", "r": 0.7501}, {"id": "look-04", "hall": "look", "title": "Staircase", "alt": "Three people on a worn blue staircase in SCORVYN tees", "r": 0.7499}, {"id": "look-05", "hall": "look", "title": "Courtyard", "alt": "Three people standing in a concrete courtyard", "r": 0.7498}, {"id": "look-06", "hall": "look", "title": "Between columns", "alt": "A man in a pink SCORVYN tee standing between painted columns", "r": 0.7495}, {"id": "look-07", "hall": "look", "title": "Back print", "alt": "The back of a pink SCORVYN tee, two people facing it in an alley", "r": 0.7499}, {"id": "look-08", "hall": "look", "title": "Walking away", "alt": "Two people walking down a city street, SCORVYN printed on their backs", "r": 0.7499}];
+const HALLS = {
+  city: {name: "City Light", text: "Streets, towers and weather, from dusk to rain.", wall: "#2f5a61", trim: "#142b30", far: [14, 0]},
+  cars: {name: "MotoManiac", text: "A car show in 2026, from the car park to the night lights.", wall: "#2a2733", trim: "#0c0b10", glow: ["#ff3d8b", "#2f7bff"], far: [17, 6]},
+  look: {name: "Lookbook", text: "Shot for SCORVYN, his own streetwear store.", wall: "#c98f94", trim: "#7c4a50", far: [0, 7]},
+};
+const $ = id => document.getElementById(id);
+if (matchMedia("(pointer:coarse)").matches) $("hint").textContent = "Drag to look around. Tap the floor to walk, or a photo to go up to it.";
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const src = (p, s) => `photos/${p.id}-${s}.webp`;
+
+// ------------------------------------------------------------ list and large view (work without 3D)
+let shown = 0;
+for (const [key, h] of Object.entries(HALLS)) {
+  const s = document.createElement("section"), items = PHOTOS.filter(p => p.hall === key);
+  s.innerHTML = `<h3></h3><p></p><ul></ul>`;
+  s.children[0].textContent = h.name; s.children[1].textContent = h.text;
+  for (const p of items) {
+    const li = document.createElement("li"), b = document.createElement("button"), im = new Image(480, 640), t = document.createElement("span");
+    im.loading = "lazy"; im.alt = p.alt; im.src = src(p, "s"); t.textContent = p.title;
+    b.append(im, t); b.onclick = () => openPhoto(PHOTOS.indexOf(p)); li.append(b); s.children[2].append(li);
+  }
+  $("halls").append(s);
+}
+function openPhoto(i) {
+  shown = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[shown], im = $("big");
+  $("msg").hidden = false; $("msg").textContent = "Loading photo…"; im.style.visibility = "hidden";
+  im.onload = () => { $("msg").hidden = true; im.style.visibility = ""; };
+  im.onerror = () => { $("msg").textContent = "This photo did not load. Check your connection, then try again."; };
+  im.alt = p.alt; im.src = src(p, "l"); $("bigTitle").textContent = p.title;
+  $("bigDesc").textContent = `${HALLS[p.hall].name}, ${shown + 1} of ${PHOTOS.length}`;
+  if (!$("photo").open) $("photo").showModal();
+}
+document.querySelectorAll("[data-list]").forEach(b => b.onclick = () => $("list").showModal());
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+$("bigPrev").onclick = () => openPhoto(shown - 1); $("bigNext").onclick = () => openPhoto(shown + 1);
+$("photo").addEventListener("keydown", e => { if (e.key === "ArrowLeft") openPhoto(shown - 1); if (e.key === "ArrowRight") openPhoto(shown + 1); });
+$("photo").addEventListener("close", () => { if (museum && !$("list").open && focused >= 0 && focused !== shown) visit(shown); });
+
+// ------------------------------------------------------------ museum
+let museum = null, focused = -1, visit = () => {};
+try { museum = await build(); } catch (e) { console.warn("3D view unavailable:", e); }
+if (!museum) {
+  $("view").hidden = true; $("enter").hidden = true;
+  document.querySelector("#welcome p").textContent = "Photographs by Zaki Nazzal. The 3D halls cannot run in this browser, but every photo is in the list.";
+}
+
+async function build() {
+  const T = await import("./three.module.min.js");
+  await Promise.race([document.fonts.load('40px "Instrument Serif"'), new Promise(r => setTimeout(r, 1500))]);
+  const cv = $("view"), R = new T.WebGLRenderer({canvas: cv, antialias: true, powerPreference: "high-performance"});
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, .05, 70); cam.rotation.order = "YXZ";
+  scene.background = new T.Color("#0e0c0b"); scene.fog = new T.Fog("#0e0c0b", 22, 75);
+  const HALF = 6, TOP = 4.8, DOOR = 1.5, DOORTOP = 3.3, EYE = 1.65;
+  const basic = o => new T.MeshBasicMaterial(o);
+  const plane = (w, h, m, x, y, z, ry = 0, rx = 0) => { const o = new T.Mesh(new T.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.set(rx, ry, 0, "YXZ"); scene.add(o); return o; };
+  const box = (w, h, d, m, x, y, z) => { const o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x, y, z); scene.add(o); return o; };
+  const canvas = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+  // light is painted, not computed, so phones stay fast
+  const wallTex = canvas(4, 256, (g, w, h) => { const G = g.createLinearGradient(0, 0, 0, h); for (const [s, v] of [[0, 120], [.28, 215], [.6, 255], [.9, 195], [1, 130]]) G.addColorStop(s, `rgb(${v},${v},${v})`); g.fillStyle = G; g.fillRect(0, 0, w, h); });
+  const pool = canvas(256, 256, (g, w, h) => { const G = g.createRadialGradient(w/2, h*.42, 0, w/2, h*.5, w*.5); G.addColorStop(0, "rgba(255,236,205,.62)"); G.addColorStop(.45, "rgba(255,226,190,.26)"); G.addColorStop(1, "rgba(255,220,180,0)"); g.fillStyle = G; g.fillRect(0, 0, w, h); });
+  const spill = canvas(128, 128, (g, w, h) => { const G = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2); G.addColorStop(0, "rgba(255,232,200,.30)"); G.addColorStop(1, "rgba(255,232,200,0)"); g.fillStyle = G; g.fillRect(0, 0, w, h); });
+  const wood = canvas(512, 512, (g, w, h) => {
+    let s = 5; const r = () => (s = s*16807 % 2147483647)/2147483647; g.fillStyle = "#2a201a"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 8; i++) { const off = r()*h; for (let j = -2; j < 3; j++) { const v = 44 + r()*16; g.fillStyle = `rgb(${v*1.35},${v},${v*.76})`; g.fillRect(i*64, off + j*h/1.5, 63, h/1.5 - 1); } for (let k = 0; k < 26; k++) { g.fillStyle = `rgba(0,0,0,${r()*.13})`; g.fillRect(i*64 + r()*62, r()*h, 1, 60 + r()*200); } }
+  });
+  wood.wrapS = wood.wrapT = T.RepeatWrapping;
+  const poolMat = basic({map: pool, transparent: true, depthWrite: false, blending: T.AdditiveBlending, fog: true});
+  const spillMat = basic({map: spill, transparent: true, depthWrite: false, blending: T.AdditiveBlending});
+  const frameMat = basic({color: "#0b0a09"}), edgeMat = basic({color: "#3a322a"}), matMat = basic({color: "#efe8dc"}), black = basic({color: "#0a0908"}), lamp = basic({color: "#fff1d8"});
+
+  // layout: lobby, then three halls in a row along -z
+  const solid = [], art = [], doors = [], zones = [{name: "Lobby", from: 7.5, to: 0}];
+  const wallMat = {}; const matFor = c => wallMat[c] ??= basic({map: wallTex, color: c});
+  function wall(w, h, color, x, y, z, ry) {
+    solid.push(plane(w, h, matFor(color), x, y, z, ry));
+    if (y < h/2 + .1) { const m = plane(w, h, matFor(color), x, -y, z, ry); m.scale.y = -1; m.material = matFor(color).clone(); m.material.side = T.DoubleSide; }  // reflection
+  }
+  function side(from, to, color, trim) {
+    const L = from - to, z = (from + to)/2;
+    wall(L, TOP, color, -HALF, TOP/2, z, Math.PI/2); wall(L, TOP, color, HALF, TOP/2, z, -Math.PI/2);
+    for (const s of [-1, 1]) box(.05, .16, L, basic({color: trim}), s*(HALF - .025), .08, z);
+    plane(HALF*2, L, basic({color: "#0c0b0a"}), 0, TOP, z, 0, Math.PI/2);
+    for (const s of [-1, 1]) box(.06, .05, L - 1, black, s*3.9, TOP - .25, z);
+  }
+  function divider(z, front, back, title, sub) {
+    const w = HALF - DOOR;
+    for (const [color, dz, ry] of [[front, .16, 0], [back, -.16, Math.PI]]) for (const s of [-1, 1]) wall(w, TOP, color, s*(DOOR + w/2), TOP/2, z + dz, ry);
+    for (const [color, dz, ry] of [[front, .16, 0], [back, -.16, Math.PI]]) { const o = plane(DOOR*2, TOP - DOORTOP, matFor(color), 0, (TOP + DOORTOP)/2, z + dz, ry), uv = o.geometry.attributes.uv; for (let i = 0; i < 4; i++) uv.setY(i, uv.getY(i) ? 1 : DOORTOP/TOP); solid.push(o); }
+    for (const s of [-1, 1]) solid.push(box(.06, DOORTOP, .36, black, s*DOOR, DOORTOP/2, z)); box(DOOR*2 + .06, .06, .36, black, 0, DOORTOP, z);
+    words(title, sub, 2.8, .95, 0, DOORTOP + .74, z + .18, 0, 0);
+    doors.push(z);
+  }
+  function words(big, small, w, h, x, y, z, ry, align = 0, ink = "#f3ebdf") {
+    const t = canvas(1024, Math.round(1024*h/w), (g, W, H) => {
+      g.fillStyle = ink; g.textAlign = align ? "left" : "center"; const X = align ? 8 : W/2;
+      let s = 210; do { s -= 6; g.font = `${s}px "Instrument Serif", Georgia, serif`; } while (g.measureText(big).width > W - 20);
+      g.fillText(big, X, s*.86); g.font = "44px system-ui, sans-serif"; g.globalAlpha = .85;
+      small.split("\n").forEach((l, i) => g.fillText(l, X, s*.86 + 78 + i*62));
+    });
+    const m = plane(w, h, basic({map: t, transparent: true, depthWrite: false}), x, y, z, ry); m.renderOrder = 3; return m;
+  }
+  function hang(p, n, x, z, ry, maxW) {
+    let h = 2.25, w = h*p.r; if (w > maxW) { w = maxW; h = w/p.r; }
+    const y = 1.78, nx = Math.sin(ry), nz = Math.cos(ry), at = (d, yy, s = 0) => [x + nx*d + nz*s, yy, z + nz*d - nx*s];
+    const l = plane(w + 2.3, h + 2.5, poolMat, ...at(.02, y + .15), ry); l.renderOrder = 2;
+    const f = new T.Mesh(new T.BoxGeometry(w + .3, h + .3, .07), frameMat); f.position.set(...at(.05, y)); f.rotation.y = ry; scene.add(f);
+    const e = new T.Mesh(new T.BoxGeometry(w + .34, h + .34, .04), edgeMat); e.position.set(...at(.04, y)); e.rotation.y = ry; scene.add(e);
+    plane(w + .22, h + .22, matMat, ...at(.088, y), ry);
+    const m = basic({color: "#2a2521", side: T.DoubleSide}), pic = plane(w, h, m, ...at(.093, y), ry);
+    const mirror = plane(w + .3, h + .3, basic({color: "#0b0a09", side: T.DoubleSide}), ...at(.04, -y), ry), mp = plane(w, h, m, ...at(.06, -y), ry); mp.scale.y = -1;
+    const fl = plane(w + 1.4, 1.9, spillMat, ...at(.95, .012), ry, -Math.PI/2); fl.renderOrder = 2;
+    const tag = canvas(320, 96, (g, W, H) => { g.fillStyle = "#efe8dc"; g.fillRect(0, 0, W, H); g.fillStyle = "#1a1613"; g.font = '36px "Instrument Serif", Georgia, serif'; g.fillText(p.title, 14, 44, W - 28); g.font = "20px system-ui, sans-serif"; g.fillStyle = "#6b6056"; g.fillText(`No. ${n + 1}`, 14, 76); });
+    plane(.5, .15, basic({map: tag}), ...at(.03, y - h/2 - .34, -w/2 + .25), ry);
+    const sp = new T.Mesh(new T.CylinderGeometry(.05, .07, .22, 10), black); sp.position.set(...at(ry === 0 ? 2 : 2.1, TOP - .38)); scene.add(sp);
+    const bulb = new T.Mesh(new T.CircleGeometry(.05, 12), lamp); bulb.position.set(...at(ry === 0 ? 2 : 2.1, TOP - .495)); bulb.rotation.x = Math.PI/2; scene.add(bulb);
+    const a = {p, n, x, y, z, ry, w, h, nx, nz, mat: m}; pic.userData.art = f.userData.art = a; solid.push(pic, f); art[n] = a;
+  }
+
+  side(7.5, 0, "#8d8275", "#3b342d"); wall(HALF*2, TOP, "#8d8275", 0, TOP/2, 7.5, Math.PI);
+  const keys = Object.keys(HALLS); let z = 0, prevWall = "#8d8275";
+  keys.forEach((k, i) => {
+    const h = HALLS[k], items = PHOTOS.map((p, n) => ({p, n})).filter(o => o.p.hall === k);
+    const far = h.far.map(j => items[j]), rest = items.filter(o => !far.includes(o)), L = Math.ceil(rest.length/2)*3 + 1.6, end = z - L;
+    divider(z, prevWall, h.wall, h.name, `Hall ${i + 1}`);
+    side(z, end, h.wall, h.trim); zones.push({name: h.name, from: z, to: end, hall: k});
+    rest.forEach((o, j) => { const s = j % 2 ? 1 : -1; hang(o.p, o.n, s*HALF, z - 2.3 - Math.floor(j/2)*3, -s*Math.PI/2, 2.1); });
+    far.forEach((o, j) => hang(o.p, o.n, (j ? 1 : -1)*3.75, end + .17, 0, 3.4));
+    if (h.glow) h.glow.forEach((c, j) => { const s = j ? 1 : -1, m = basic({color: c}); box(.03, .04, L - .6, m, s*(HALF - .06), .2, z - L/2); box(.03, .04, L - .6, m, s*(HALF - .06), TOP - .1, z - L/2);
+      const g = plane(L, 1.5, basic({color: c, map: spill, transparent: true, opacity: .8, depthWrite: false, blending: T.AdditiveBlending}), s*(HALF - .03), .35, z - L/2, -s*Math.PI/2); g.renderOrder = 2;
+      const f = plane(2.6, L, basic({color: c, map: spill, transparent: true, opacity: .7, depthWrite: false, blending: T.AdditiveBlending}), s*(HALF - .7), .014, z - L/2, 0, -Math.PI/2); f.renderOrder = 2; });
+    for (let b = z - 9; b > end + 4; b -= 8) { const top = basic({color: "#5d4531"}), sd = basic({color: "#33251a"}); box(.62, .09, 2, [sd, sd, top, sd, sd, sd], 0, .45, b); for (const d of [-.8, .8]) box(.5, .41, .07, black, 0, .205, b + d); }
+    z = end; prevWall = h.wall;
+  });
+  wall(HALF*2, TOP, prevWall, 0, TOP/2, z + .16, 0);
+  words("Thank you", "for visiting", 2.6, 1.3, 0, 2, z + .19, 0, 0, "#2a1417");
+  const intro = [["Three halls", `${PHOTOS.length} photographs`, -3.75], ["Zaki Nazzal", "shot on an iPhone 15 Pro Max", 3.75]];
+  for (const [a, b, x] of intro) { words(a, b, 3.2, 1.15, x, 2.1, .18, 0); }
+  const LEN = 7.5 - z; wood.repeat.set(5, LEN/2.6);
+  const floor = plane(HALF*2, LEN, basic({map: wood, transparent: true, opacity: .8}), 0, 0, (7.5 + z)/2, 0, -Math.PI/2); floor.renderOrder = 1; floor.userData.floor = true; solid.push(floor);
+
+  // photos load in walking order, four at a time
+  const loader = new T.TextureLoader(), queue = [...art]; let dirty = true;
+  const pull = () => { const a = queue.shift(); if (!a) return; loader.load(src(a.p, "s"), t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; a.mat.map = t; a.mat.color.set("#fff"); a.mat.needsUpdate = true; dirty = true; pull(); }, undefined, pull); };
+  for (let i = 0; i < 4; i++) pull();
+
+  // ---------------------------------------------------------- moving
+  const pos = {x: 0, z: 6.3}; let yaw = 0, pitch = 0, trip = null, inside = false; const held = new Set();
+  const minZ = z + 1;
+  function clampTo(x, zz, fromZ) {
+    x = Math.max(-HALF + .8, Math.min(HALF - .8, x)); zz = Math.max(minZ, Math.min(6.7, zz));
+    for (const d of doors) if (Math.abs(zz - d) < .7) { if (Math.abs(fromZ - d) >= .7 && Math.abs(x) > DOOR - .3) zz = d + Math.sign(fromZ - d)*.7; else x = Math.max(-DOOR + .3, Math.min(DOOR - .3, x)); }
+    return {x, z: zz};
+  }
+  function travel(to, toYaw, toPitch) {
+    const pts = [{...pos}], back = to.z > pos.z;
+    for (const d of [...doors].sort((a, b) => back ? a - b : b - a)) if ((pos.z - d)*(to.z - d) < 0) pts.push({x: 0, z: d + (back ? -1 : 1)}, {x: 0, z: d + (back ? 1 : -1)});
+    pts.push(to); const seg = pts.slice(1).map((p, i) => Math.hypot(p.x - pts[i].x, p.z - pts[i].z)), len = seg.reduce((a, b) => a + b, 0);
+    let dy = toYaw === undefined ? 0 : ((toYaw - yaw + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI;
+    trip = {pts, seg, len, t: 0, dur: still.matches ? 0 : Math.max(.7, Math.min(3.4, .5 + len/5)), y0: yaw, dy, p0: pitch, dp: toYaw === undefined ? 0 : (toPitch || 0) - pitch};
+  }
+  function stepTrip(dt) {
+    const r = trip; r.t += dt; const u = r.dur ? Math.min(1, r.t/r.dur) : 1, e = u*u*(3 - 2*u); let d = e*r.len, i = 0;
+    while (i < r.seg.length - 1 && d > r.seg[i]) d -= r.seg[i++];
+    const k = r.seg[i] ? Math.min(1, d/r.seg[i]) : 1; pos.x = r.pts[i].x + (r.pts[i+1].x - r.pts[i].x)*k; pos.z = r.pts[i].z + (r.pts[i+1].z - r.pts[i].z)*k;
+    yaw = r.y0 + r.dy*e; pitch = r.p0 + r.dp*e; if (u >= 1) trip = null;
+  }
+  function describe(i) {
+    focused = i; const p = PHOTOS[i]; $("hint").hidden = i >= 0; $("about").hidden = $("large").hidden = i < 0;
+    if (i >= 0) { $("title").textContent = p.title; $("desc").textContent = `${HALLS[p.hall].name}, ${i + 1} of ${PHOTOS.length}`; $("say").textContent = `${p.title}. ${p.alt}`; history.replaceState(null, "", "#" + p.id); }
+    else history.replaceState(null, "", location.pathname + location.search);
+  }
+  function frameDist(a) { const k = Math.tan(cam.fov*Math.PI/360); return Math.max(a.h*1.5/(2*k), a.w*(cam.aspect < 1 ? 1.36 : 1.22)/(2*k*cam.aspect), 1.6); }
+  visit = i => { enter(false); i = (i + art.length) % art.length; const a = art[i], d = frameDist(a); describe(i);
+    const lim = a.ry === 0 ? 20 : HALF*2 - 1.2, dd = Math.min(d, lim); travel({x: a.x + a.nx*dd, z: a.z + a.nz*dd}, a.ry, Math.atan2(a.y - .12 - EYE, dd)); };
+  function enter(walk = true) { if (inside) return; inside = true; $("welcome").hidden = true; $("top").hidden = $("bar").hidden = false; if (walk) travel({x: 0, z: -1.8}, 0, 0); }
+  const leave = () => { if (focused >= 0) describe(-1); };
+
+  $("enter").onclick = () => { enter(); $("next").focus({preventScroll: true}); };
+  $("next").onclick = () => visit(focused < 0 ? nearest(1) : focused + 1); $("prev").onclick = () => visit(focused < 0 ? nearest(-1) : focused - 1);
+  $("large").onclick = () => openPhoto(focused);
+  function nearest() { let b = 0, m = 1e9; art.forEach((a, i) => { const d = Math.hypot(a.x - pos.x, a.z - pos.z) + (a.z > pos.z ? 6 : 0); if (d < m && a.z < 7) { m = d; b = i; } }); return b; }
+
+  const ray = new T.Raycaster(), v = new T.Vector2(); let down = null;
+  const hit = e => { v.set(e.clientX/innerWidth*2 - 1, 1 - e.clientY/innerHeight*2); ray.setFromCamera(v, cam); return ray.intersectObjects(solid, false)[0]; };
+  cv.addEventListener("pointerdown", e => { if (!inside) return; cv.setPointerCapture(e.pointerId); down = {x: e.clientX, y: e.clientY, yaw, pitch, moved: false, id: e.pointerId}; });
+  cv.addEventListener("pointermove", e => {
+    if (!inside) return;
+    if (down && e.pointerId === down.id) { const dx = e.clientX - down.x, dy = e.clientY - down.y; if (!down.moved && Math.hypot(dx, dy) < 7) return; if (!down.moved) { trip = null; down.yaw = yaw; down.pitch = pitch; down.x = e.clientX; down.y = e.clientY; down.moved = true; cv.classList.add("dragging"); return; }
+      const k = .0042*(innerWidth < 700 ? 1.5 : 1); yaw = down.yaw + dx*k; pitch = Math.max(-1, Math.min(1, down.pitch + dy*k)); dirty = true; }
+    else if (e.pointerType === "mouse" && !trip) { const h = hit(e); cv.classList.toggle("over", !!h && !!(h.object.userData.art || h.object.userData.floor)); }
+  });
+  cv.addEventListener("pointercancel", () => { down = null; cv.classList.remove("dragging"); });
+  cv.addEventListener("pointerup", e => {
+    cv.classList.remove("dragging"); const d = down; down = null; if (!d || d.moved) return; const h = hit(e); if (!h) return;
+    const a = h.object.userData.art; if (a) return a.n === focused && !trip ? openPhoto(a.n) : visit(a.n);
+    if (h.object.userData.floor) { leave(); travel(clampTo(h.point.x, h.point.z, h.point.z)); }
+  });
+  const KEYS = {w: "f", arrowup: "f", s: "b", arrowdown: "b", a: "l", d: "r", arrowleft: "tl", arrowright: "tr"};
+  addEventListener("keydown", e => { if (!inside || e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return; const k = KEYS[e.key.toLowerCase()]; if (k) { e.preventDefault(); held.add(k); trip = null; leave(); } });
+  addEventListener("keyup", e => held.delete(KEYS[e.key.toLowerCase()])); addEventListener("blur", () => held.clear());
+
+  function size() { const w = innerWidth, h = innerHeight; cam.aspect = w/h; cam.fov = w < h ? 74 : 58; cam.updateProjectionMatrix(); R.setSize(w, h, false); dirty = true; if (focused >= 0) visit(focused); }
+  addEventListener("resize", size); size();
+  cv.addEventListener("webglcontextlost", e => e.preventDefault()); cv.addEventListener("webglcontextrestored", () => { dirty = true; });
+
+  let last = 0, zone = "";
+  function frame(t) {
+    const dt = Math.min(.05, (t - last)/1000 || 0); last = t;
+    if (trip) { stepTrip(dt); dirty = true; }
+    if (held.size) {
+      const turn = (held.has("tl") ? 1 : 0) - (held.has("tr") ? 1 : 0), f = (held.has("f") ? 1 : 0) - (held.has("b") ? 1 : 0), s = (held.has("r") ? 1 : 0) - (held.has("l") ? 1 : 0), n = 3.6*dt/(f && s ? 1.414 : 1);
+      yaw += turn*1.7*dt; const c = clampTo(pos.x + (-Math.sin(yaw)*f + Math.cos(yaw)*s)*n, pos.z + (-Math.cos(yaw)*f - Math.sin(yaw)*s)*n, pos.z); pos.x = c.x; pos.z = c.z; pitch *= 1 - 2*dt; dirty = true;
+    }
+    if (dirty) { dirty = false; cam.position.set(pos.x, EYE, pos.z); cam.rotation.set(pitch, yaw, 0); R.render(scene, cam);
+      const name = zones.find(q => pos.z <= q.from && pos.z > q.to)?.name || ""; if (name !== zone) $("hall").textContent = zone = name; }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  const follow = () => { const i = PHOTOS.findIndex(p => "#" + p.id === location.hash); if (i >= 0 && i !== focused) visit(i); };
+  addEventListener("hashchange", follow); follow();
+  return {art, visit, pos, clampTo, get busy() { return !!trip; }, get waiting() { return queue.length; }, doors, state: () => ({x: pos.x, z: pos.z, yaw, pitch, focused, zone}), draws: () => R.info.render.calls};
+}
+if (new URLSearchParams(location.search).has("debug")) window.museum = museum;
+</script>
+</body>
+</html>
