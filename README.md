@@ -25,6 +25,82 @@
   <a href="https://brim3d.vercel.app/" title="Brim: a 3D design studio in the browser, export to OBJ, STL or 3MF"><img src="assets/app-brim.svg" alt="Brim" width="92"></a>
 </p>
 
+<p><sub>click an app to see what is inside</sub></p>
+
+<details>
+<summary><b>CocoStudy</b>: lecture in, revision out</summary>
+<br>
+
+Turns a lecture recording into a summary, a quiz and a deck of flashcards.
+
+- **Built with:** TypeScript, Node.js
+- **Under the hood:** 215 logic tests
+
+[Open CocoStudy](https://cocostudy.space/) · [Source](https://github.com/ZakiNazal/CocoStudy)
+
+</details>
+
+<details>
+<summary><b>Hadayakom 3D</b>: personalised 3D prints</summary>
+<br>
+
+Pick a piece, add a name, and it gets 3D-printed for you.
+
+[Open Hadayakom 3D](https://hadayakom3d.nazzaly.com/)
+
+</details>
+
+<details>
+<summary><b>SCORVYN</b>: limited streetwear drops</summary>
+<br>
+
+A storefront for heavyweight streetwear, numbered and dated, with no restocks.
+
+- **Built with:** Next.js, TypeScript, Tailwind, Stripe
+- **Under the hood:** Stripe checkout, with order mail through Resend
+
+[Open SCORVYN](https://scorvyn.shop)
+
+</details>
+
+<details>
+<summary><b>KAASH</b>: receipts into budgets</summary>
+<br>
+
+Point the camera at a receipt and every line becomes a purchase. Everything stays on the phone.
+
+- **Built with:** Flutter, Dart, ML Kit
+- **Under the hood:** On-device text recognition and a local SQLite database
+
+[Open KAASH](https://getkaash.zakinazal112.workers.dev/)
+
+</details>
+
+<details>
+<summary><b>Dieters Diet</b>: diet plans from dietitians</summary>
+<br>
+
+A shop for specialised diet plans created by dietitians.
+
+- **Built with:** Next.js, TypeScript, Supabase
+
+[Open Dieters Diet](https://dietersdiet.fit)
+
+</details>
+
+<details>
+<summary><b>Brim</b>: 3D design in the browser</summary>
+<br>
+
+Design 3D objects or import existing ones, then send them to a 3D printer.
+
+- **Built with:** Next.js, TypeScript
+- **Under the hood:** Exports to OBJ, STL and 3MF
+
+[Open Brim](https://brim3d.vercel.app/)
+
+</details>
+
 <p align="center"><sub>open source</sub></p>
 
 <p align="center">
@@ -33,6 +109,38 @@
   <a href="https://github.com/ZakiNazal/ListyApp" title="ListyApp: shared lists that stay in sync"><img src="assets/proj-listyapp.svg" alt="ListyApp" width="92"></a>
   <a href="https://github.com/ZakiNazal/LifeSkills" title="LifeSkills: daily habits from short timed drills"><img src="assets/proj-lifeskills.svg" alt="LifeSkills" width="92"></a>
 </p>
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
+### `> duel`
+
+Six apps shipped, plenty of bugs left. Pick a move and help the samurai squash one.
+
+<!-- duel:start -->
+<p align="center">
+  <img src="assets/duel.svg?v=0" alt="Pixel-art duel: a samurai fights a bug named NULL POINTER, which has 100 of 100 health left." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/ZakiNazal/ZakiNazal/issues/new?title=duel%3A+slash&body=Press+the+green+button+to+play+this+move.+The+README+updates+in+about+a+minute." title="Slash: 8 to 16 damage, always hits"><img src="assets/move-slash.svg" alt="Slash" height="30"></a>&nbsp;
+  <a href="https://github.com/ZakiNazal/ZakiNazal/issues/new?title=duel%3A+heavy&body=Press+the+green+button+to+play+this+move.+The+README+updates+in+about+a+minute." title="Heavy: 20 to 34 damage, misses 4 times in 10"><img src="assets/move-heavy.svg" alt="Heavy" height="30"></a>&nbsp;
+  <a href="https://github.com/ZakiNazal/ZakiNazal/issues/new?title=duel%3A+focus&body=Press+the+green+button+to+play+this+move.+The+README+updates+in+about+a+minute." title="Focus: the next hit does double damage"><img src="assets/move-focus.svg" alt="Focus" height="30"></a>
+</p>
+
+<details>
+<summary><b>How to play, and who is winning</b></summary>
+<br>
+
+Pick a move, then submit the issue it opens. Everyone fights the same bug.
+
+| Move | Effect |
+|---|---|
+| Slash | 8 to 16 damage, always hits |
+| Heavy | 20 to 34 damage, misses 4 times in 10 |
+| Focus | the next hit does double damage |
+
+</details>
+<!-- duel:end -->
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 

@@ -1,0 +1,9 @@
+{
+  "boss": 0,
+  "hp": 100,
+  "focused": false,
+  "turn": 0,
+  "kills": 0,
+  "log": [],
+  "damage": {}
+}
