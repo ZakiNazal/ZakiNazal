@@ -71,5 +71,5 @@
 ### `> stack`
 
 <p align="center">
-  <img src="assets/stack.svg" alt="Stack. Mobile: Flutter, Dart, Firebase, Kotlin, Swift. AI: Claude API, Codex, OpenAI API, Mistral API, Hugging Face, Ollama. Web and code: TypeScript, JavaScript, HTML, CSS, C++. Tools: Git, GitHub, VS Code, Android Studio, Figma." width="100%">
+  <img src="assets/stack.svg" alt="Stack. Mobile: Flutter, Dart, Kotlin, Swift. AI: Claude API, Codex, OpenAI API, Mistral API, Hugging Face, Ollama. Web: Next.js, TypeScript, JavaScript, Tailwind, HTML, CSS. Backend: Node.js, Supabase, Neon, Firebase, Stripe, C++. Tools: Git, GitHub, VS Code, Android Studio, Figma." width="100%">
 </p>
