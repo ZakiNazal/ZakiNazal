@@ -13,7 +13,7 @@
 ### `> shipped`
 
 <p align="center">
-  <img src="assets/stats.svg" alt="590 contributions in the last 12 months · 6 live apps and sites" width="560">
+  <img src="assets/stats.svg" alt="591 contributions in the last 12 months · 6 live apps and sites" width="560">
 </p>
 
 <p align="center">
