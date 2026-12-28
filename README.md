@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://cocostudy.space/"><img src="assets/card-cocostudy.svg" alt="CocoStudy: turns a lecture recording into a summary, a quiz and flashcards. TypeScript, Node.js." width="410"></a>
+  <a href="https://app.cocostudy.space/"><img src="assets/card-cocostudy.svg" alt="CocoStudy: turns a lecture recording into a summary, a quiz and flashcards. TypeScript, Node.js." width="410"></a>
   <a href="https://hadayakom3d.nazzaly.com/"><img src="assets/card-hadayakom.svg" alt="Hadayakom 3D: pick a piece, add a name, and it gets 3D-printed for you." width="410"></a>
   <a href="https://scorvyn.shop"><img src="assets/card-scorvyn.svg" alt="SCORVYN: heavyweight streetwear in limited drops. Next.js, Tailwind, Stripe." width="410"></a>
   <a href="https://getkaash.zakinazal112.workers.dev/"><img src="assets/card-kaash.svg" alt="KAASH: scan a receipt and every line becomes a purchase, kept on your phone. Flutter, ML Kit, SQLite." width="410"></a>
